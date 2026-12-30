@@ -73,7 +73,8 @@ services:
       - traefik.http.middlewares.i360odoo-${ENV_NAME}-gzip.compress=true
       - traefik.http.middlewares.i360odoo-${ENV_NAME}-headers.headers.customresponseheaders.X-Robots-Tag=noindex, nofollow
     healthcheck:
-      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost:8069/web/health"]
+      # over the network address, as Traefik does
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://$$(hostname -i):8069/web/health"]
       interval: 30s
       timeout: 10s
       start_period: 60s

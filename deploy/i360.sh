@@ -48,7 +48,8 @@ lock() {
 
 healthy() {
     for _ in $(seq 60); do
-        dc exec -T odoo curl -fsS -m 10 -o /dev/null http://localhost:8069/web/login </dev/null 2>/dev/null && return 0
+        # over the network address, as Traefik does
+        dc exec -T odoo sh -c 'curl -fsS -m 10 -o /dev/null "http://$(hostname -i):8069/web/login"' </dev/null 2>/dev/null && return 0
         sleep 3
     done
     return 1
