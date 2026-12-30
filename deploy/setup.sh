@@ -20,6 +20,7 @@ ENV_NAME=$1
 BRANCH=$2
 APP_DOMAIN=$3
 POSTGRES_PASSWORD=$(openssl rand -hex 24)
+ADMIN_PASSWORD=$(openssl rand -hex 10)
 ENTERPRISE_DIR=$ROOT/enterprise
 BACKUP_DIR=$ROOT/backups/$1
 MODE=$4

@@ -9,12 +9,13 @@
 #   i360 prod|test restore FILE.zip    replace the database and files with a backup
 #   i360 prod|test deploy              deploy the newest commit of the branch (a timer does this every minute)
 #   i360 prod|test update MODULES      update modules by hand, for example: update sale,account
+#   i360 test empty                  new test database: the apps of production, no records
 #   i360 test refresh                  replace test with a neutralized copy of production
 #   i360 prod live|hold                scheduled jobs and outgoing mail on | off
 set -euo pipefail
 
 ROOT="${I360_ROOT:-/opt/industry360}"
-usage() { sed -n '2,13p' "$0"; exit 1; }
+usage() { sed -n '2,14p' "$0"; exit 1; }
 die() { echo "ERROR: $*" >&2; exit 1; }
 say() { echo "[$(date '+%F %T')] $*"; }
 
@@ -168,6 +169,43 @@ restore() {  # restore FILE [nobackup]; the current data is replaced only after 
     say "Done: https://$DOMAIN"
 }
 
+empty() {  # a new test database with the apps that production has
+    local apps pass
+    pass="$(get ADMIN_PASSWORD)"
+    [ "${#pass}" -ge 12 ] || die "ADMIN_PASSWORD in $DIR/.env must have 12 characters or more"
+    apps="$(cd "$ROOT/prod" && docker compose --env-file .env exec -T db psql -U odoo -d odoo -qAtc \
+        "SELECT string_agg(name, ',') FROM ir_module_module WHERE state = 'installed'" </dev/null)" || die "production has no database yet"
+    db_up; build
+    if exists odoo; then backup restore; fi
+    dc stop odoo >/dev/null 2>&1 || true
+    drop odoo_new
+    tool --entrypoint bash tool -c 'rm -rf /var/lib/odoo/filestore/odoo_new' </dev/null
+    say "Creating an empty database with the apps of production. This takes several minutes."
+    if ! { tool tool odoo -d odoo_new -i base --workers=0 --max-cron-threads=0 --no-http --stop-after-init </dev/null &&
+           sql "UPDATE res_partner SET country_id = (SELECT id FROM res_country WHERE code = 'SA')
+                WHERE id = (SELECT partner_id FROM res_company ORDER BY id LIMIT 1)" odoo_new &&
+           tool tool odoo -d odoo_new -i "$apps" --workers=0 --max-cron-threads=0 --no-http --stop-after-init </dev/null &&
+           tool tool odoo neutralize -d odoo_new </dev/null &&
+           tool -e ADMIN_PASSWORD="$pass" tool odoo shell -d odoo_new --no-http --max-cron-threads=0 <<'PY' | grep -qx PASSWORD_SET
+import os
+env.ref('base.user_admin').password = os.environ['ADMIN_PASSWORD']
+env.cr.commit()
+print('PASSWORD_SET')
+PY
+         }; then
+        drop odoo_new; dc up -d odoo >/dev/null 2>&1
+        die "could not create it; the previous test data was not touched"
+    fi
+    param odoo_new web.base.url "https://$DOMAIN"; param odoo_new web.base.url.freeze True
+    param odoo_new report.url http://localhost:8069; param odoo_new i360.ready 1
+    tool --entrypoint bash tool -c 'cd /var/lib/odoo/filestore; mkdir -p ./odoo_new; rm -rf ./odoo; mv ./odoo_new ./odoo' </dev/null
+    drop odoo
+    sql 'ALTER DATABASE odoo_new RENAME TO odoo' postgres
+    dc up -d odoo >/dev/null 2>&1
+    healthy || die "created, but Odoo is not answering. See: i360 $ENVN logs"
+    say "Done: https://$DOMAIN   user: admin   password: ADMIN_PASSWORD in $DIR/.env"
+}
+
 changed_modules() {  # installed modules whose files differ between two commits
     local m out=""
     for m in $(git diff --name-only "$1" "$2" -- addons | cut -d/ -f2 | sort -u); do
@@ -232,6 +270,9 @@ update)
     update_modules "$ARG" || ok=0
     if [ $ok = 0 ]; then restore "$LAST" nobackup; die "the update failed; the data from before it is back"; fi
     dc up -d odoo >/dev/null 2>&1; healthy || die "Odoo is not answering"; say "Updated: $ARG" ;;
+empty)
+    [ "$ENVN" = test ] || die "empty only works on test"
+    lock; empty; prune ;;
 refresh)
     [ "$ENVN" = test ] || die "refresh only replaces test"
     lock; out="$("$0" prod backup)"; echo "$out"

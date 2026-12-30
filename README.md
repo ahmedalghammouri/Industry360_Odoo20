@@ -27,6 +27,7 @@ i360 prod psql                # SQL
 i360 prod backup              # نسخة احتياطية الآن
 i360 prod restore FILE.zip    # استرجاع نسخة (من هنا أو من Odoo.sh مع filestore)
 i360 prod update sale,account # تحديث موديولات يدويا
+i360 test empty               # اختبار جديد فاضي بنفس تطبيقات الإنتاج (كلمة مرور admin في /opt/industry360/test/.env)
 i360 test refresh             # بيانات الاختبار = نسخة من الإنتاج
 ```
 كل الأوامر تشتغل مع `test` بدل `prod`. سجل النشر: `journalctl -u i360-deploy@prod`
@@ -49,7 +50,7 @@ i360 prod live
    ```
 3. انسخ Odoo Enterprise 20 إلى `/opt/industry360/enterprise`. لازم تاريخه يكون زي تاريخ قاعدة البيانات أو أحدث،
    وتاريخ الصورة في `deploy/Dockerfile` قريب منه.
-4. `i360 test restore FILE.zip` ثم `i360 prod restore FILE.zip`
+4. `i360 prod restore FILE.zip` ثم `i360 test empty`
 
 لو الريبو Private، السيرفر محتاج Deploy key للقراءة فقط، و`I360_REPO` بعنوان SSH عند تشغيل `setup.sh`.
 بعد أي تعديل في `deploy/i360.sh` أو `deploy/systemd` شغّل `setup.sh` مرة تانية.
