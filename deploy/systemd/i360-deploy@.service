@@ -1,0 +1,8 @@
+[Unit]
+Description=Industry 360 Odoo: deploy new commits (%i)
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/i360 %i deploy quiet
+TimeoutStartSec=2h

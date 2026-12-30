@@ -1,0 +1,8 @@
+[Unit]
+Description=Industry 360 Odoo: daily backup (%i)
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/i360 %i backup daily
+TimeoutStartSec=2h

@@ -1,0 +1,19 @@
+# This folder also holds company documents and backups. Everything is ignored unless it is listed here.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/docker-compose.yml
+!/.env.example
+!/addons/
+!/deploy/
+!/requirements.txt
+!/.dockerignore
+__pycache__/
+*.pyc
+*.zip
+*.dump
+*.sql
+*.tgz
+*.gz
+.env

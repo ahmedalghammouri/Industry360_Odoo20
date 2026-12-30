@@ -1,0 +1,10 @@
+[Unit]
+Description=Industry 360 Odoo: daily backup (%i)
+
+[Timer]
+OnCalendar=*-*-* 00:30:00 UTC
+RandomizedDelaySec=20min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

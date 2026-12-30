@@ -1,0 +1,9 @@
+[Unit]
+Description=Industry 360 Odoo: look for new commits every minute (%i)
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=1min
+
+[Install]
+WantedBy=timers.target

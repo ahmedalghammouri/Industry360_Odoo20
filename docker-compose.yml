@@ -1,0 +1,99 @@
+# Industry 360 - Odoo 20 Enterprise on the Hostinger VPS (Docker + Traefik).
+# The same file runs both environments; .env makes them two separate Compose projects, each with its own
+# database server, volumes and network. No host ports: the server's Traefik routes by the labels.
+# Steps: README.md
+
+name: i360odoo-${ENV_NAME:?run deploy/setup.sh first}
+
+services:
+  db:
+    # pgvector: the Odoo 20 AI apps in this database need the "vector" extension
+    image: pgvector/pgvector:pg16
+    container_name: i360odoo-${ENV_NAME}-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    networks: [odoo]
+    labels:
+      - traefik.enable=false
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 5s
+      retries: 20
+
+  odoo: &odoo
+    image: i360odoo-${ENV_NAME}:local
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+    container_name: i360odoo-${ENV_NAME}-odoo
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: ${POSTGRES_PASSWORD}
+      ENV_NAME: ${ENV_NAME}
+      MODE: ${MODE:-hold}
+      ODOO_WORKERS: ${ODOO_WORKERS:-2}
+    volumes:
+      - odoo-data:/var/lib/odoo
+      - ./deploy/odoo.conf:/etc/odoo/odoo.conf:ro
+      - ./deploy/start.sh:/opt/i360/start.sh:ro
+      - ./addons:/mnt/extra-addons:ro
+      - ${ENTERPRISE_DIR:?set ENTERPRISE_DIR in .env}:/mnt/enterprise:ro
+    command: ["bash", "/opt/i360/start.sh"]
+    networks: [odoo]
+    mem_limit: ${ODOO_MEM_LIMIT:-3g}
+    logging:
+      driver: json-file
+      options: {max-size: 20m, max-file: "5"}
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.i360odoo-${ENV_NAME}-ws.rule=Host(`${APP_DOMAIN:?set APP_DOMAIN in .env}`) && PathPrefix(`/websocket`)
+      - traefik.http.routers.i360odoo-${ENV_NAME}-ws.entrypoints=websecure
+      - traefik.http.routers.i360odoo-${ENV_NAME}-ws.tls.certresolver=letsencrypt
+      - traefik.http.routers.i360odoo-${ENV_NAME}-ws.priority=100
+      - traefik.http.routers.i360odoo-${ENV_NAME}-ws.service=i360odoo-${ENV_NAME}-ws
+      - traefik.http.services.i360odoo-${ENV_NAME}-ws.loadbalancer.server.port=8072
+      # /web/database/* (the database manager) is not routed; list_db = False also disables it
+      - traefik.http.routers.i360odoo-${ENV_NAME}-web.rule=Host(`${APP_DOMAIN}`) && !PathPrefix(`/web/database`)
+      - traefik.http.routers.i360odoo-${ENV_NAME}-web.entrypoints=websecure
+      - traefik.http.routers.i360odoo-${ENV_NAME}-web.tls.certresolver=letsencrypt
+      - traefik.http.routers.i360odoo-${ENV_NAME}-web.priority=1
+      - traefik.http.routers.i360odoo-${ENV_NAME}-web.service=i360odoo-${ENV_NAME}-web
+      - traefik.http.routers.i360odoo-${ENV_NAME}-web.middlewares=i360odoo-${ENV_NAME}-gzip,i360odoo-${ENV_NAME}-headers
+      - traefik.http.services.i360odoo-${ENV_NAME}-web.loadbalancer.server.port=8069
+      - traefik.http.middlewares.i360odoo-${ENV_NAME}-gzip.compress=true
+      - traefik.http.middlewares.i360odoo-${ENV_NAME}-headers.headers.customresponseheaders.X-Robots-Tag=noindex, nofollow
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost:8069/web/health"]
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+      retries: 3
+
+  # One-off commands (restore, module updates, backups). Never routed by Traefik.
+  tool:
+    <<: *odoo
+    container_name: i360odoo-${ENV_NAME}-tool
+    profiles: ["tool"]
+    restart: "no"
+    labels:
+      - traefik.enable=false
+    healthcheck:
+      disable: true
+
+volumes:
+  db-data:
+  odoo-data:
+
+networks:
+  odoo:
+    driver: bridge
