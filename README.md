@@ -8,9 +8,6 @@ Odoo 20 Enterprise و PostgreSQL 16 في Docker، خلف Traefik الموجود 
 | الفولدر على السيرفر | `/opt/industry360/prod` | `/opt/industry360/test` |
 | قاعدة البيانات والملفات | مستقلة | مستقلة، ومفصولة عن البريد والدفع والبنوك |
 
-بيئة تالتة اختيارية `community` في `/opt/industry360/community`: أودو Community من غير ملفات Enterprise، من فرع `main`، بقاعدة
-وملفات مستقلة. تتجهز بإضافة الدومين الثالث لأمر `setup.sh`.
-
 الريبو فيه الكود بس. الباسوردات (`.env`) والنسخ الاحتياطية وملفات Enterprise المرخصة على السيرفر فقط.
 
 ## الشغل اليومي (زي Odoo.sh)
@@ -33,7 +30,7 @@ i360 prod update sale,account # تحديث موديولات يدويا
 i360 test empty               # اختبار جديد فاضي بنفس تطبيقات الإنتاج (كلمة مرور admin في /opt/industry360/test/.env)
 i360 test refresh             # بيانات الاختبار = نسخة من الإنتاج
 ```
-كل الأوامر تشتغل مع `test` أو `community` بدل `prod`. سجل النشر: `journalctl -u i360-deploy@prod`
+كل الأوامر تشتغل مع `test` بدل `prod`. سجل النشر: `journalctl -u i360-deploy@prod`
 
 النسخ الاحتياطية كل يوم في `/opt/industry360/backups`: آخر 7 أيام و4 أسابيع و3 شهور.
 **النسخ دي على نفس السيرفر، فلازم تتنسخ لمكان تاني كمان.**
@@ -49,7 +46,7 @@ i360 prod live
 1. سجلين DNS من نوع A على IP السيرفر.
 2. نزّل الريبو وشغّل:
    ```bash
-   bash deploy/setup.sh PROD_DOMAIN TEST_DOMAIN [COMMUNITY_DOMAIN]
+   bash deploy/setup.sh PROD_DOMAIN TEST_DOMAIN
    ```
 3. انسخ Odoo Enterprise 20 إلى `/opt/industry360/enterprise`. لازم تاريخه يكون زي تاريخ قاعدة البيانات أو أحدث،
    وتاريخ الصورة في `deploy/Dockerfile` قريب منه.

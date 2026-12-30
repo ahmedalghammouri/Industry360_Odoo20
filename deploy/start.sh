@@ -8,7 +8,7 @@ until [ "$(psql -d odoo -Atc "SELECT value FROM ir_config_parameter WHERE key = 
     sleep 10
 done
 # A test copy never runs unless it was neutralized (no real mail, payments or bank sync).
-if [ "$ENV_NAME" = test ] && [ "$(psql -d odoo -Atc "SELECT value FROM ir_config_parameter WHERE key = 'database.is_neutralized'")" != True ]; then
+if [ "$ENV_NAME" != prod ] && [ "$(psql -d odoo -Atc "SELECT value FROM ir_config_parameter WHERE key = 'database.is_neutralized'")" != True ]; then
     echo "Refusing to start: this is a test environment and its database is not neutralized." >&2
     sleep 60
     exit 1

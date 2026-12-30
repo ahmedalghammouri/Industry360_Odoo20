@@ -1,5 +1,5 @@
 #!/bin/bash
-# Odoo.sh-style commands for one environment: prod, test or community (no Enterprise). deploy/setup.sh installs it on the server as "i360":
+# Odoo.sh-style commands for one environment. deploy/setup.sh installs it on the server as "i360":
 #   i360 prod|test status              containers, branch, mode and backups
 #   i360 prod|test logs                follow the Odoo log
 #   i360 prod|test shell               Odoo shell
@@ -20,7 +20,7 @@ die() { echo "ERROR: $*" >&2; exit 1; }
 say() { echo "[$(date '+%F %T')] $*"; }
 
 ENVN="${1:-}"; CMD="${2:-status}"; ARG="${3:-}"
-[[ "$ENVN" =~ ^(prod|test|community)$ ]] || usage
+[[ "$ENVN" =~ ^(prod|test)$ ]] || usage
 DIR="$ROOT/$ENVN"
 [ -f "$DIR/.env" ] || die "$DIR/.env is missing. Run deploy/setup.sh first."
 cd "$DIR"
