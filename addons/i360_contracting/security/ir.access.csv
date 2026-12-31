@@ -1,0 +1,16 @@
+id,name,model_id,group_id/id,operation,domain
+access_contract_user,contract user,i360.contract,i360_contracting.group_user,crud,
+access_contract_invoice,contract invoicing,i360.contract,account.group_account_invoice,ru,
+access_contract_company,contract multi-company,i360.contract,,crud,"[('company_id', 'in', company_ids)]"
+access_contract_item_user,contract.item user,i360.contract.item,i360_contracting.group_user,crud,
+access_contract_item_invoice,contract.item invoicing,i360.contract.item,account.group_account_invoice,r,
+access_contract_item_company,contract.item multi-company,i360.contract.item,,crud,"[('company_id', 'in', company_ids)]"
+access_contract_variation_user,contract.variation user,i360.contract.variation,i360_contracting.group_user,crud,
+access_contract_variation_invoice,contract.variation invoicing,i360.contract.variation,account.group_account_invoice,r,
+access_contract_variation_company,contract.variation multi-company,i360.contract.variation,,crud,"[('company_id', 'in', company_ids)]"
+access_claim_user,claim user,i360.claim,i360_contracting.group_user,crud,
+access_claim_invoice,claim invoicing,i360.claim,account.group_account_invoice,ru,
+access_claim_company,claim multi-company,i360.claim,,crud,"[('company_id', 'in', company_ids)]"
+access_claim_line_user,claim.line user,i360.claim.line,i360_contracting.group_user,crud,
+access_claim_line_invoice,claim.line invoicing,i360.claim.line,account.group_account_invoice,r,
+access_claim_line_company,claim.line multi-company,i360.claim.line,,crud,"[('company_id', 'in', company_ids)]"

@@ -1,0 +1,1105 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: i360_contracting
+#: model_terms:ir.ui.view,arch_db:i360_contracting.report_claim
+msgid "<strong>Certified by: </strong>"
+msgstr "<strong>اعتمده: </strong>"
+
+#. module: i360_contracting
+#: model_terms:ir.ui.view,arch_db:i360_contracting.report_claim
+msgid "<strong>Contract: </strong>"
+msgstr "<strong>العقد: </strong>"
+
+#. module: i360_contracting
+#: model_terms:ir.ui.view,arch_db:i360_contracting.report_claim
+msgid "<strong>Date: </strong>"
+msgstr "<strong>التاريخ: </strong>"
+
+#. module: i360_contracting
+#: model_terms:ir.ui.view,arch_db:i360_contracting.report_claim
+msgid "<strong>Net claim before tax</strong>"
+msgstr "<strong>صافي المستخلص قبل الضريبة</strong>"
+
+#. module: i360_contracting
+#: model_terms:ir.ui.view,arch_db:i360_contracting.report_claim
+msgid "<strong>Partner: </strong>"
+msgstr "<strong>الطرف: </strong>"
+
+#. module: i360_contracting
+#: model_terms:ir.ui.view,arch_db:i360_contracting.report_claim
+msgid "<strong>Period: </strong>"
+msgstr "<strong>الفترة: </strong>"
+
+#. module: i360_contracting
+#: model_terms:ir.ui.view,arch_db:i360_contracting.report_claim
+msgid "<strong>Project: </strong>"
+msgstr "<strong>المشروع: </strong>"
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/claim.py:0
+msgid "A certified claim cannot be edited."
+msgstr "لا يمكن تعديل مستخلص معتمد."
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/claim.py:0
+msgid "A claim starts as a draft."
+msgstr "المستخلص يبدأ كمسودة."
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/claim.py:0
+msgid "A later claim depends on this one. Cancel the later claim first."
+msgstr "يوجد مستخلص لاحق مبني على هذا المستخلص. ألغِ اللاحق أولا."
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/contract.py:0
+msgid "A variation starts as waiting for approval."
+msgstr "أمر التغيير يبدأ بانتظار الاعتماد."
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract__actual_cost
+#: model_terms:ir.ui.view,arch_db:i360_contracting.contract_view_form
+msgid "Actual Cost"
+msgstr "التكلفة الفعلية"
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/contract.py:0
+msgid "Add the BOQ items first."
+msgstr "أضف بنود جدول الكميات أولا."
+
+#. module: i360_contracting
+#: model_terms:ir.ui.view,arch_db:i360_contracting.contract_view_form
+msgid "Advance"
+msgstr "الدفعة المقدمة"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract__advance_percent
+msgid "Advance %"
+msgstr "نسبة الدفعة المقدمة %"
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/contract.py:0
+msgid "Advance %(percent)s%% - %(contract)s"
+msgstr "دفعة مقدمة %(percent)s%% - %(contract)s"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract__advance_account_id
+msgid "Advance Account"
+msgstr "حساب الدفعة المقدمة"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract__advance_amount
+msgid "Advance Amount"
+msgstr "قيمة الدفعة المقدمة"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract__advance_move_id
+#: model_terms:ir.ui.view,arch_db:i360_contracting.contract_view_form
+msgid "Advance Invoice"
+msgstr "فاتورة الدفعة المقدمة"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract__advance_booked
+msgid "Advance Recorded Earlier"
+msgstr "الدفعة المقدمة مسجلة من قبل"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract__advance_recovered
+msgid "Advance Recovered"
+msgstr "المسترد من الدفعة المقدمة"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_claim__amount_advance
+msgid "Advance Recovery"
+msgstr "استرداد الدفعة المقدمة"
+
+#. module: i360_contracting
+#: model:ir.model.fields,help:i360_contracting.field_i360_contract__advance_amount
+msgid "Advance before tax."
+msgstr "الدفعة المقدمة قبل الضريبة."
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/claim.py:0
+msgid "Advance recovery"
+msgstr "استرداد الدفعة المقدمة"
+
+#. module: i360_contracting
+#: model:ir.model.fields,help:i360_contracting.field_i360_contract__actual_cost
+msgid ""
+"All costs on the project's analytic account: bills, site issues, hours and "
+"expenses."
+msgstr "كل التكاليف على الحساب التحليلي للمشروع: فواتير الموردين وصرف الموقع والساعات والمصروفات."
+
+#. module: i360_contracting
+#: model:res.groups,comment:i360_contracting.group_manager
+msgid "Also certifies claims and approves variations."
+msgstr "يعتمد أيضا المستخلصات وأوامر التغيير."
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_claim_line__amount
+#: model_terms:ir.ui.view,arch_db:i360_contracting.report_claim
+msgid "Amount"
+msgstr "القيمة"
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/contract.py:0
+msgid "An approved variation cannot be deleted."
+msgstr "لا يمكن حذف أمر تغيير معتمد."
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/contract.py:0
+msgid "An approved variation cannot change. Record another one."
+msgstr "لا يمكن تعديل أمر تغيير معتمد. سجل أمرا جديدا."
+
+#. module: i360_contracting
+#: model_terms:ir.ui.view,arch_db:i360_contracting.contract_view_form
+msgid "Approve"
+msgstr "اعتماد"
+
+#. module: i360_contracting
+#: model:ir.model.fields.selection,name:i360_contracting.selection__i360_contract_variation__state__approved
+msgid "Approved"
+msgstr "معتمد"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract_variation__approved_date
+msgid "Approved Date"
+msgstr "تاريخ الاعتماد"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract_variation__approved_by_id
+msgid "Approved by"
+msgstr "اعتمده"
+
+#. module: i360_contracting
+#: model:res.groups,name:i360_contracting.group_manager
+msgid "Approver"
+msgstr "معتمِد"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract__item_ids
+#: model_terms:ir.ui.view,arch_db:i360_contracting.contract_view_form
+msgid "BOQ"
+msgstr "جدول الكميات"
+
+#. module: i360_contracting
+#: model:ir.model,name:i360_contracting.model_i360_contract_item
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_claim_line__item_id
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract_variation__item_id
+msgid "BOQ Item"
+msgstr "بند جدول الكميات"
+
+#. module: i360_contracting
+#: model_terms:ir.ui.view,arch_db:i360_contracting.claim_view_form
+msgid "Back to Draft"
+msgstr "إرجاع لمسودة"
+
+#. module: i360_contracting
+#: model_terms:ir.ui.view,arch_db:i360_contracting.contract_view_form
+msgid "Billing Terms"
+msgstr "شروط الفوترة"
+
+#. module: i360_contracting
+#: model_terms:ir.ui.view,arch_db:i360_contracting.claim_view_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/claim.py:0
+msgid "Cancel or credit invoice %s first."
+msgstr "ألغِ الفاتورة %s أو اعمل لها إشعار دائن أولا."
+
+#. module: i360_contracting
+#: model_terms:ir.ui.view,arch_db:i360_contracting.claim_view_form
+msgid "Cancel this claim?"
+msgstr "هل تريد إلغاء هذا المستخلص؟"
+
+#. module: i360_contracting
+#: model:ir.model.fields.selection,name:i360_contracting.selection__i360_claim__state__cancel
+msgid "Cancelled"
+msgstr "ملغي"
+
+#. module: i360_contracting
+#: model:ir.model.fields.selection,name:i360_contracting.selection__i360_claim__state__certified
+msgid "Certified"
+msgstr "معتمد"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_claim__certified_date
+msgid "Certified Date"
+msgstr "تاريخ الاعتماد"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract__amount_certified
+msgid "Certified Value"
+msgstr "القيمة المعتمدة"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_claim__certified_by_id
+msgid "Certified by"
+msgstr "اعتمده"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_claim_line__qty_to_date
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract_item__certified_qty
+msgid "Certified to Date"
+msgstr "المعتمد حتى تاريخه"
+
+#. module: i360_contracting
+#: model_terms:ir.ui.view,arch_db:i360_contracting.claim_view_form
+msgid "Certify"
+msgstr "اعتماد"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_claim_line__claim_id
+msgid "Claim"
+msgstr "المستخلص"
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/claim.py:0
+msgid "Claim %(claim)s is already billed on %(invoice)s."
+msgstr "المستخلص %(claim)s مفوتر بالفعل على %(invoice)s."
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract__claim_count
+msgid "Claim Count"
+msgstr "عدد المستخلصات"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_claim__date
+msgid "Claim Date"
+msgstr "تاريخ المستخلص"
+
+#. module: i360_contracting
+#: model:ir.model,name:i360_contracting.model_i360_claim_line
+msgid "Claim Quantity"
+msgstr "كمية المستخلص"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract_item__opening_qty
+msgid "Claimed Before"
+msgstr "سبق صرفه"
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/contract.py:0
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract__claim_ids
+#: model_terms:ir.ui.view,arch_db:i360_contracting.contract_view_form
+msgid "Claims"
+msgstr "المستخلصات"
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/claim.py:0
+msgid "Claims need a contract in progress."
+msgstr "المستخلص يحتاج عقدا قيد التنفيذ."
+
+#. module: i360_contracting
+#: model_terms:ir.ui.view,arch_db:i360_contracting.contract_view_form
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: i360_contracting
+#: model:ir.model.fields.selection,name:i360_contracting.selection__i360_contract__state__closed
+msgid "Closed"
+msgstr "مغلق"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_claim__company_id
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_claim_line__company_id
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract__company_id
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract_item__company_id
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract_variation__company_id
+#: model_terms:ir.ui.view,arch_db:i360_contracting.contract_view_search
+msgid "Company"
+msgstr "الشركة"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract__company_currency_id
+msgid "Company Currency"
+msgstr "عملة الشركة"
+
+#. module: i360_contracting
+#: model:ir.model,name:i360_contracting.model_i360_contract
+msgid "Construction Contract"
+msgstr "عقد مقاولات"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_claim__contract_id
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_claim_line__contract_id
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract__name
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract_item__contract_id
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract_variation__contract_id
+#: model_terms:ir.ui.view,arch_db:i360_contracting.claim_view_search
+msgid "Contract"
+msgstr "العقد"
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/claim.py:0
+msgid "Contract %s already has an open claim. Certify or cancel it first."
+msgstr "العقد %s له مستخلص مفتوح. اعتمده أو ألغه أولا."
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract__date
+msgid "Contract Date"
+msgstr "تاريخ العقد"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract__user_id
+msgid "Contract Manager"
+msgstr "مسؤول العقد"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract_item__quantity
+#: model_terms:ir.ui.view,arch_db:i360_contracting.report_claim
+msgid "Contract Qty"
+msgstr "كمية العقد"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_claim__contract_type
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract__contract_type
+msgid "Contract Type"
+msgstr "نوع العقد"
+
+#. module: i360_contracting
+#: model:ir.model,name:i360_contracting.model_i360_contract_variation
+msgid "Contract Variation"
+msgstr "أمر تغيير"
+
+#. module: i360_contracting
+#: model_terms:ir.ui.view,arch_db:i360_contracting.contract_view_form
+msgid "Contract name"
+msgstr "اسم العقد"
+
+#. module: i360_contracting
+#: model:ir.ui.menu,name:i360_contracting.menu_root
+#: model:res.groups.privilege,name:i360_contracting.privilege_contracting
+msgid "Contracting"
+msgstr "المقاولات"
+
+#. module: i360_contracting
+#: model:ir.module.module,shortdesc:base.module_i360_contracting
+msgid "Contracting: BOQ and Progress Claims"
+msgstr "المقاولات: جدول الكميات والمستخلصات"
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/project_project.py:0
+#: model:ir.model.fields,field_description:i360_contracting.field_project_project__i360_contract_ids
+#: model_terms:ir.ui.view,arch_db:i360_contracting.project_view_form
+msgid "Contracts"
+msgstr "العقود"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract__budget_total
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract_item__budget_cost
+msgid "Cost Budget"
+msgstr "موازنة التكلفة"
+
+#. module: i360_contracting
+#: model:ir.actions.act_window,name:i360_contracting.action_cost_without_project
+#: model:ir.ui.menu,name:i360_contracting.menu_no_project
+msgid "Costs without a Project"
+msgstr "تكاليف بدون مشروع"
+
+#. module: i360_contracting
+#: model_terms:ir.ui.view,arch_db:i360_contracting.claim_view_form
+msgid "Create Draft Invoice"
+msgstr "إنشاء مسودة فاتورة"
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/claim.py:0
+msgid ""
+"Create the advance invoice first, or tick 'Advance Recorded Earlier' on the "
+"contract."
+msgstr "أنشئ فاتورة الدفعة المقدمة أولا، أو علّم على «الدفعة المقدمة مسجلة من قبل» في العقد."
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_claim__currency_id
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_claim_line__currency_id
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract__currency_id
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract_item__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_claim__partner_id
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract__partner_id
+msgid "Customer / Subcontractor"
+msgstr "العميل / مقاول الباطن"
+
+#. module: i360_contracting
+#: model:ir.actions.act_window,name:i360_contracting.action_contract
+#: model:ir.ui.menu,name:i360_contracting.menu_contract
+msgid "Customer Contracts"
+msgstr "عقود العملاء"
+
+#. module: i360_contracting
+#: model:ir.model.fields.selection,name:i360_contracting.selection__i360_contract__contract_type__customer
+msgid "Customer contract"
+msgstr "عقد عميل"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract_variation__date
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_claim_line__name
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract_item__name
+#: model_terms:ir.ui.view,arch_db:i360_contracting.report_claim
+msgid "Description"
+msgstr "الوصف"
+
+#. module: i360_contracting
+#: model:ir.model.fields.selection,name:i360_contracting.selection__i360_claim__state__draft
+#: model:ir.model.fields.selection,name:i360_contracting.selection__i360_contract__state__draft
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_claim_line__qty_due
+#: model_terms:ir.ui.view,arch_db:i360_contracting.report_claim
+msgid "Due Now"
+msgstr "المستحق الآن"
+
+#. module: i360_contracting
+#: model_terms:ir.actions.act_window,help:i360_contracting.action_cost_without_project
+msgid "Every cost entry is linked to a project."
+msgstr "كل قيود التكلفة مرتبطة بمشروع."
+
+#. module: i360_contracting
+#: model:ir.model.fields.selection,name:i360_contracting.selection__i360_contract__state__open
+#: model_terms:ir.ui.view,arch_db:i360_contracting.contract_view_search
+msgid "In progress"
+msgstr "قيد التنفيذ"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_claim__move_id
+#: model_terms:ir.ui.view,arch_db:i360_contracting.claim_view_form
+msgid "Invoice"
+msgstr "الفاتورة"
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/contract.py:0
+msgid "Invoice or cancel the open claims first."
+msgstr "فوتر المستخلصات المفتوحة أو ألغها أولا."
+
+#. module: i360_contracting
+#: model:ir.model.fields.selection,name:i360_contracting.selection__i360_claim__state__invoiced
+msgid "Invoiced"
+msgstr "مفوتر"
+
+#. module: i360_contracting
+#: model_terms:ir.ui.view,arch_db:i360_contracting.report_claim
+msgid "Item"
+msgstr "البند"
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/claim.py:0
+msgid ""
+"Item %(item)s: certified to date (%(now)s) is above the revised contract "
+"quantity (%(max)s)."
+msgstr "البند %(item)s: المعتمد حتى تاريخه (%(now)s) أكبر من كمية العقد المعدلة (%(max)s)."
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/claim.py:0
+msgid ""
+"Item %(item)s: certified to date (%(now)s) is below what was certified "
+"before (%(before)s)."
+msgstr "البند %(item)s: المعتمد حتى تاريخه (%(now)s) أقل من المعتمد سابقا (%(before)s)."
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/contract.py:0
+msgid "Item %s: the quantity claimed before is above the contract quantity."
+msgstr "البند %s: الكمية السابق صرفها أكبر من كمية العقد."
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/contract.py:0
+msgid ""
+"Item %s: the revised quantity would be below what is already certified."
+msgstr "البند %s: الكمية المعدلة ستصبح أقل من المعتمد بالفعل."
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract_item__code
+msgid "Item No."
+msgstr "رقم البند"
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/contract.py:0
+msgid "Items cannot be deleted once the contract is in progress."
+msgstr "لا يمكن حذف البنود بعد بدء تنفيذ العقد."
+
+#. module: i360_contracting
+#: model_terms:ir.ui.view,arch_db:i360_contracting.claim_view_form
+msgid "Less: Advance Recovery"
+msgstr "يخصم: استرداد الدفعة المقدمة"
+
+#. module: i360_contracting
+#: model_terms:ir.ui.view,arch_db:i360_contracting.claim_view_form
+msgid "Less: Retention"
+msgstr "يخصم: محتجز الضمان"
+
+#. module: i360_contracting
+#: model_terms:ir.ui.view,arch_db:i360_contracting.report_claim
+msgid "Less: advance recovery"
+msgstr "يخصم: استرداد الدفعة المقدمة"
+
+#. module: i360_contracting
+#: model_terms:ir.ui.view,arch_db:i360_contracting.report_claim
+msgid "Less: retention"
+msgstr "يخصم: محتجز الضمان"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_claim__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_claim__amount_net
+msgid "Net Claim (before tax)"
+msgstr "صافي المستخلص (قبل الضريبة)"
+
+#. module: i360_contracting
+#: model_terms:ir.ui.view,arch_db:i360_contracting.contract_view_form
+msgid "New Claim"
+msgstr "مستخلص جديد"
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/claim.py:0
+msgid "Nothing is due in this claim."
+msgstr "لا يوجد مستحق في هذا المستخلص."
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_claim__number
+msgid "Number"
+msgstr "الرقم"
+
+#. module: i360_contracting
+#: model:ir.model.fields,help:i360_contracting.field_i360_contract__retention_taxed
+msgid ""
+"Off: tax is charged now on the full certified value, retention included."
+msgstr "بدون تعليم: الضريبة تحسب الآن على كامل القيمة المعتمدة شاملة محتجز الضمان."
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/claim.py:0
+msgid "Only a certified claim can be billed."
+msgstr "لا يفوتر إلا المستخلص المعتمد."
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/contract.py:0
+msgid "Only a contracting approver can approve a variation."
+msgstr "اعتماد أمر التغيير لمعتمِد المقاولات فقط."
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/claim.py:0
+msgid "Only a contracting approver can do this."
+msgstr "هذا الإجراء لمعتمِد المقاولات فقط."
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/claim.py:0
+msgid "Only a draft claim can be deleted. Cancel it instead."
+msgstr "لا يحذف إلا المستخلص المسودة. ألغه بدلا من الحذف."
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/contract.py:0
+msgid "Only a draft contract without claims can be deleted."
+msgstr "لا يحذف إلا العقد المسودة بدون مستخلصات."
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/contract.py:0
+msgid "Only the invoicing team can create the invoice."
+msgstr "إنشاء الفاتورة لفريق الفوترة فقط."
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/contract.py:0
+msgid "Open a contract that has an advance percentage first."
+msgstr "ابدأ أولا عقدا به نسبة دفعة مقدمة."
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract__amount_original
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract_item__amount_original
+msgid "Original Value"
+msgstr "القيمة الأصلية"
+
+#. module: i360_contracting
+#: model:ir.model.constraint,message:i360_contracting.constraint_i360_contract_percent_range
+msgid "Percentages must be between 0 and 100."
+msgstr "النسب يجب أن تكون بين 0 و100."
+
+#. module: i360_contracting
+#: model_terms:ir.ui.view,arch_db:i360_contracting.claim_view_form
+msgid "Period"
+msgstr "الفترة"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_claim__period_from
+msgid "Period From"
+msgstr "الفترة من"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_claim__period_to
+msgid "Period To"
+msgstr "الفترة إلى"
+
+#. module: i360_contracting
+#: model:res.groups,comment:i360_contracting.group_user
+msgid "Prepares contracts, quantities and claims."
+msgstr "يجهز العقود والكميات والمستخلصات."
+
+#. module: i360_contracting
+#: model_terms:ir.ui.view,arch_db:i360_contracting.report_claim
+msgid "Previous"
+msgstr "السابق"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_claim_line__qty_previous
+msgid "Previously Certified"
+msgstr "المعتمد سابقا"
+
+#. module: i360_contracting
+#: model:ir.module.module,summary:base.module_i360_contracting
+msgid ""
+"Priced BOQ, certified quantities, retention, advance recovery and draft "
+"invoices"
+msgstr "جدول كميات مسعّر وكميات معتمدة ومحتجز ضمان واسترداد دفعة مقدمة ومسودات فواتير"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract__progress
+msgid "Progress"
+msgstr "نسبة الإنجاز"
+
+#. module: i360_contracting
+#: model:ir.actions.report,name:i360_contracting.action_report_claim
+#: model:ir.model,name:i360_contracting.model_i360_claim
+#: model_terms:ir.ui.view,arch_db:i360_contracting.report_claim
+msgid "Progress Claim"
+msgstr "مستخلص"
+
+#. module: i360_contracting
+#: model:ir.actions.act_window,name:i360_contracting.action_claim
+#: model:ir.model.fields,field_description:i360_contracting.field_account_bank_statement_line__i360_claim_ids
+#: model:ir.model.fields,field_description:i360_contracting.field_account_move__i360_claim_ids
+#: model:ir.ui.menu,name:i360_contracting.menu_claim
+msgid "Progress Claims"
+msgstr "المستخلصات"
+
+#. module: i360_contracting
+#: model:ir.model,name:i360_contracting.model_project_project
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_claim__project_id
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract__project_id
+#: model_terms:ir.ui.view,arch_db:i360_contracting.contract_view_search
+msgid "Project"
+msgstr "المشروع"
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/contract.py:0
+msgid "Project %s has no analytic account, so its cost cannot be followed."
+msgstr "المشروع %s ليس له حساب تحليلي، فلا يمكن متابعة تكلفته."
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/contract.py:0
+msgid "Project Costs"
+msgstr "تكاليف المشروع"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_claim__line_ids
+msgid "Quantities"
+msgstr "الكميات"
+
+#. module: i360_contracting
+#: model:ir.model.constraint,message:i360_contracting.constraint_i360_contract_item_positive
+msgid "Quantities, rates and budgets cannot be negative."
+msgstr "الكميات والأسعار والموازنات لا تكون بالسالب."
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract_variation__quantity
+msgid "Quantity (+/-)"
+msgstr "الكمية (+/-)"
+
+#. module: i360_contracting
+#: model:ir.model.fields,help:i360_contracting.field_i360_contract_item__opening_qty
+msgid "Quantity already claimed before the contract was entered here."
+msgstr "الكمية السابق صرفها قبل تسجيل العقد هنا."
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_claim_line__rate
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract_item__rate
+#: model_terms:ir.ui.view,arch_db:i360_contracting.report_claim
+msgid "Rate"
+msgstr "السعر"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract__code
+msgid "Reference"
+msgstr "الرقم المرجعي"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract_variation__name
+msgid "Reference / Reason"
+msgstr "المرجع / السبب"
+
+#. module: i360_contracting
+#: model_terms:ir.ui.view,arch_db:i360_contracting.contract_view_form
+msgid "Reopen"
+msgstr "إعادة فتح"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_claim__amount_retention
+#: model_terms:ir.ui.view,arch_db:i360_contracting.contract_view_form
+msgid "Retention"
+msgstr "محتجز الضمان"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract__retention_percent
+msgid "Retention %"
+msgstr "نسبة محتجز الضمان %"
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/claim.py:0
+msgid "Retention %s%%"
+msgstr "محتجز ضمان %s%%"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract__retention_account_id
+msgid "Retention Account"
+msgstr "حساب محتجز الضمان"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract__retention_held
+msgid "Retention Held"
+msgstr "محتجز الضمان المتراكم"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract__retention_taxed
+msgid "Retention Reduces Tax"
+msgstr "المحتجز يخفض الضريبة"
+
+#. module: i360_contracting
+#: model:ir.model.fields,help:i360_contracting.field_i360_contract__account_id
+msgid "Revenue account of a customer contract, cost account of a subcontract."
+msgstr "حساب الإيراد في عقد العميل، وحساب التكلفة في عقد الباطن."
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_claim_line__revised_qty
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract_item__revised_qty
+msgid "Revised Qty"
+msgstr "الكمية المعدلة"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract__amount_revised
+msgid "Revised Value"
+msgstr "القيمة المعدلة"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract_item__sequence
+msgid "Sequence"
+msgstr "التسلسل"
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/contract.py:0
+msgid "Set the advance account first."
+msgstr "حدد حساب الدفعة المقدمة أولا."
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/contract.py:0
+msgid "Set the retention account first."
+msgstr "حدد حساب محتجز الضمان أولا."
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/contract.py:0
+msgid "Set the work account first."
+msgstr "حدد حساب الأعمال أولا."
+
+#. module: i360_contracting
+#: model_terms:ir.ui.view,arch_db:i360_contracting.contract_view_form
+msgid "Start Contract"
+msgstr "بدء تنفيذ العقد"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_claim__state
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract__state
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract_variation__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract_item__remaining_qty
+msgid "Still to Certify"
+msgstr "المتبقي للاعتماد"
+
+#. module: i360_contracting
+#: model:ir.model.fields.selection,name:i360_contracting.selection__i360_contract__contract_type__subcontract
+msgid "Subcontract"
+msgstr "عقد باطن"
+
+#. module: i360_contracting
+#: model:ir.actions.act_window,name:i360_contracting.action_subcontract
+#: model:ir.ui.menu,name:i360_contracting.menu_subcontract
+msgid "Subcontracts"
+msgstr "عقود الباطن"
+
+#. module: i360_contracting
+#: model_terms:ir.ui.view,arch_db:i360_contracting.claim_view_form
+msgid "Submit"
+msgstr "تقديم"
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/claim.py:0
+msgid "Submit the claim first."
+msgstr "قدم المستخلص أولا."
+
+#. module: i360_contracting
+#: model:ir.model.fields.selection,name:i360_contracting.selection__i360_claim__state__submitted
+msgid "Submitted"
+msgstr "مقدم"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract__advance_taxed
+msgid "Tax on Advance"
+msgstr "ضريبة على الدفعة المقدمة"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract__tax_ids
+msgid "Taxes"
+msgstr "الضرائب"
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/contract.py:0
+msgid ""
+"The BOQ is fixed once the contract is in progress. Use a variation to change"
+" a quantity."
+msgstr "جدول الكميات يثبت بعد بدء التنفيذ. استخدم أمر تغيير لتعديل الكمية."
+
+#. module: i360_contracting
+#: model:ir.model.fields,help:i360_contracting.field_i360_contract__advance_taxed
+msgid ""
+"The advance invoice carries tax, so its recovery in each claim reduces the "
+"tax."
+msgstr "فاتورة الدفعة المقدمة عليها ضريبة، فاستردادها في كل مستخلص يخفض الضريبة."
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/contract.py:0
+msgid "The advance of this contract is already recorded."
+msgstr "الدفعة المقدمة لهذا العقد مسجلة بالفعل."
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/contract.py:0
+msgid ""
+"The company, currency, type, partner and project cannot change once the "
+"contract has claims."
+msgstr "لا يمكن تغيير الشركة أو العملة أو النوع أو الطرف أو المشروع بعد وجود مستخلصات."
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/contract.py:0
+msgid "The contract is closed."
+msgstr "العقد مغلق."
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/contract.py:0
+msgid ""
+"The contract is in progress. Add the new item with a zero quantity, then "
+"approve a variation for it."
+msgstr "العقد قيد التنفيذ. أضف البند الجديد بكمية صفر ثم اعتمد له أمر تغيير."
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/claim.py:0
+msgid "The invoice total does not match the net claim."
+msgstr "إجمالي الفاتورة لا يطابق صافي المستخلص."
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/claim.py:0
+#: code:addons/i360_contracting/models/contract.py:0
+msgid "The item belongs to another contract."
+msgstr "البند تابع لعقد آخر."
+
+#. module: i360_contracting
+#: model:ir.model.constraint,message:i360_contracting.constraint_i360_claim_period
+msgid "The period ends before it starts."
+msgstr "نهاية الفترة قبل بدايتها."
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/contract.py:0
+msgid "The project must belong to %s."
+msgstr "المشروع يجب أن يتبع %s."
+
+#. module: i360_contracting
+#: model:ir.model.constraint,message:i360_contracting.constraint_i360_claim_number_uniq
+msgid "This claim number already exists."
+msgstr "رقم المستخلص موجود بالفعل."
+
+#. module: i360_contracting
+#: model:ir.model.constraint,message:i360_contracting.constraint_i360_contract_code_company_uniq
+msgid "This contract reference already exists."
+msgstr "رقم العقد موجود بالفعل."
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/account_move.py:0
+msgid "This invoice belongs to %s. Cancel it instead of deleting it."
+msgstr "هذه الفاتورة تابعة إلى %s. ألغها بدلا من حذفها."
+
+#. module: i360_contracting
+#: model:ir.model.constraint,message:i360_contracting.constraint_i360_claim_line_item_uniq
+msgid "This item is already in the claim."
+msgstr "البند موجود بالفعل في المستخلص."
+
+#. module: i360_contracting
+#: model:ir.model.constraint,message:i360_contracting.constraint_i360_contract_item_code_uniq
+msgid "This item number is already in the BOQ."
+msgstr "رقم البند موجود بالفعل في جدول الكميات."
+
+#. module: i360_contracting
+#: model:ir.model.fields,help:i360_contracting.field_i360_contract__advance_booked
+msgid ""
+"Tick when the advance was invoiced before this contract was entered here."
+msgstr "علّم إذا كانت الدفعة المقدمة فوترت قبل تسجيل العقد هنا."
+
+#. module: i360_contracting
+#: model_terms:ir.ui.view,arch_db:i360_contracting.report_claim
+msgid "To Date"
+msgstr "حتى تاريخه"
+
+#. module: i360_contracting
+#: model_terms:ir.ui.view,arch_db:i360_contracting.claim_view_search
+msgid "To certify"
+msgstr "بانتظار الاعتماد"
+
+#. module: i360_contracting
+#: model_terms:ir.ui.view,arch_db:i360_contracting.claim_view_search
+msgid "To invoice"
+msgstr "بانتظار الفوترة"
+
+#. module: i360_contracting
+#: model_terms:ir.ui.view,arch_db:i360_contracting.claim_view_list
+#: model_terms:ir.ui.view,arch_db:i360_contracting.contract_view_form
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_claim_line__uom_id
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract_item__uom_id
+#: model_terms:ir.ui.view,arch_db:i360_contracting.report_claim
+msgid "Unit"
+msgstr "الوحدة"
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/contract.py:0
+msgid "Use the Approve button."
+msgstr "استخدم زر الاعتماد."
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/claim.py:0
+msgid "Use the buttons of the claim to change its status."
+msgstr "استخدم أزرار المستخلص لتغيير حالته."
+
+#. module: i360_contracting
+#: model:ir.model.fields,help:i360_contracting.field_i360_contract__code
+msgid "Used as the prefix of the claim numbers."
+msgstr "يستخدم كبداية لأرقام المستخلصات."
+
+#. module: i360_contracting
+#: model:res.groups,name:i360_contracting.group_user
+msgid "User"
+msgstr "مستخدم"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract_item__amount_revised
+msgid "Value"
+msgstr "القيمة"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract_item__variation_ids
+msgid "Variation"
+msgstr "أمر تغيير"
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/contract.py:0
+msgid "Variation approved: %(name)s, item %(item)s, quantity %(qty)s"
+msgstr "اعتماد أمر تغيير: %(name)s، البند %(item)s، الكمية %(qty)s"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract__variation_ids
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract_item__variation_qty
+#: model_terms:ir.ui.view,arch_db:i360_contracting.contract_view_form
+msgid "Variations"
+msgstr "أوامر التغيير"
+
+#. module: i360_contracting
+#. odoo-python
+#: code:addons/i360_contracting/models/contract.py:0
+msgid "Variations apply to a contract in progress. Before that, edit the BOQ."
+msgstr "أوامر التغيير لعقد قيد التنفيذ. قبل ذلك عدّل جدول الكميات."
+
+#. module: i360_contracting
+#: model:ir.model.fields.selection,name:i360_contracting.selection__i360_contract_variation__state__draft
+msgid "Waiting"
+msgstr "بانتظار الاعتماد"
+
+#. module: i360_contracting
+#: model_terms:ir.ui.view,arch_db:i360_contracting.contract_view_form
+msgid "Work"
+msgstr "الأعمال"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_contract__account_id
+msgid "Work Account"
+msgstr "حساب الأعمال"
+
+#. module: i360_contracting
+#: model:ir.model.fields,field_description:i360_contracting.field_i360_claim__amount_work
+msgid "Work Value"
+msgstr "قيمة الأعمال"
+
+#. module: i360_contracting
+#: model_terms:ir.ui.view,arch_db:i360_contracting.report_claim
+msgid "Work value"
+msgstr "قيمة الأعمال"

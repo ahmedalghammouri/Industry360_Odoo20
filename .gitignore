@@ -7,6 +7,7 @@
 !/.env.example
 !/addons/
 !/deploy/
+!/setup/
 !/requirements.txt
 !/.dockerignore
 __pycache__/

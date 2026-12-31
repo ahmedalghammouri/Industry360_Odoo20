@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="contract_view_form" model="ir.ui.view">
+        <field name="name">i360.contract.form</field>
+        <field name="model">i360.contract</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_open" type="object" string="Start Contract" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_new_claim" type="object" string="New Claim" class="btn-primary" invisible="state != 'open'"/>
+                    <button name="action_create_advance_invoice" type="object" string="Advance Invoice"
+                            invisible="state != 'open' or not advance_percent or advance_booked or advance_move_id"
+                            groups="account.group_account_invoice"/>
+                    <button name="action_close" type="object" string="Close" invisible="state != 'open'" groups="i360_contracting.group_manager"/>
+                    <button name="action_reopen" type="object" string="Reopen" invisible="state != 'closed'" groups="i360_contracting.group_manager"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_claims" type="object" class="oe_stat_button" icon="description">
+                            <field name="claim_count" widget="statinfo" string="Claims"/>
+                        </button>
+                        <button name="action_view_advance" type="object" class="oe_stat_button" icon="payments" string="Advance"
+                                invisible="not advance_move_id" groups="account.group_account_invoice"/>
+                        <button name="action_view_costs" type="object" class="oe_stat_button" icon="bar_chart" groups="project.group_project_manager">
+                            <field name="actual_cost" widget="statinfo" string="Actual Cost"/>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name" placeholder="Contract name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="contract_type" widget="radio" options="{'horizontal': true}" readonly="state != 'draft'"/>
+                            <field name="partner_id" readonly="state != 'draft'"/>
+                            <field name="project_id" readonly="state != 'draft'" context="{'default_company_id': company_id}"/>
+                            <field name="date"/>
+                            <field name="user_id"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                            <field name="currency_id" groups="base.group_multi_currency" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="amount_original"/>
+                            <field name="amount_revised"/>
+                            <field name="amount_certified"/>
+                            <field name="progress" widget="percentage"/>
+                            <field name="budget_total"/>
+                            <field name="advance_amount" invisible="not advance_percent"/>
+                            <field name="advance_recovered" invisible="not advance_percent"/>
+                            <field name="retention_held" invisible="not retention_percent"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="BOQ" name="boq">
+                            <field name="item_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="code"/>
+                                    <field name="name"/>
+                                    <field name="uom_id"/>
+                                    <field name="quantity" readonly="parent.state != 'draft'" force_save="1"/>
+                                    <field name="rate" readonly="parent.state != 'draft' and id"/>
+                                    <field name="opening_qty" optional="hide" readonly="parent.state != 'draft'"/>
+                                    <field name="variation_qty" optional="show"/>
+                                    <field name="revised_qty"/>
+                                    <field name="amount_revised" sum="Total"/>
+                                    <field name="budget_cost" sum="Total" optional="show"/>
+                                    <field name="certified_qty"/>
+                                    <field name="remaining_qty"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Variations" name="variations">
+                            <field name="variation_ids" readonly="state != 'open'">
+                                <list editable="bottom">
+                                    <field name="date" readonly="state == 'approved'"/>
+                                    <field name="name" readonly="state == 'approved'"/>
+                                    <field name="item_id" readonly="state == 'approved'" options="{'no_create': True}"/>
+                                    <field name="quantity" readonly="state == 'approved'"/>
+                                    <field name="state"/>
+                                    <field name="approved_by_id"/>
+                                    <button name="action_approve" type="object" string="Approve" icon="check"
+                                            invisible="state == 'approved' or not id" groups="i360_contracting.group_manager"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Billing Terms" name="terms">
+                            <group>
+                                <group string="Work">
+                                    <field name="account_id" options="{'no_create': True}"/>
+                                    <field name="tax_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                                </group>
+                                <group string="Advance">
+                                    <field name="advance_percent"/>
+                                    <field name="advance_account_id" options="{'no_create': True}" required="advance_percent > 0"/>
+                                    <field name="advance_taxed"/>
+                                    <field name="advance_booked"/>
+                                </group>
+                                <group string="Retention">
+                                    <field name="retention_percent"/>
+                                    <field name="retention_account_id" options="{'no_create': True}" required="retention_percent > 0"/>
+                                    <field name="retention_taxed"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="contract_view_list" model="ir.ui.view">
+        <field name="name">i360.contract.list</field>
+        <field name="model">i360.contract</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="contract_type"/>
+                <field name="partner_id"/>
+                <field name="project_id"/>
+                <field name="amount_revised"/>
+                <field name="amount_certified"/>
+                <field name="progress" widget="percentage"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'open'" decoration-muted="state == 'closed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="contract_view_search" model="ir.ui.view">
+        <field name="name">i360.contract.search</field>
+        <field name="model">i360.contract</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('code', 'ilike', self)]"/>
+                <field name="partner_id"/>
+                <field name="project_id"/>
+                <filter name="open" string="In progress" domain="[('state', '=', 'open')]"/>
+                <filter name="by_project" string="Project" context="{'group_by': 'project_id'}"/>
+                <filter name="by_company" string="Company" context="{'group_by': 'company_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_contract" model="ir.actions.act_window">
+        <field name="name">Customer Contracts</field>
+        <field name="res_model">i360.contract</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('contract_type', '=', 'customer')]</field>
+        <field name="context">{'default_contract_type': 'customer'}</field>
+    </record>
+    <record id="action_subcontract" model="ir.actions.act_window">
+        <field name="name">Subcontracts</field>
+        <field name="res_model">i360.contract</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('contract_type', '=', 'subcontract')]</field>
+        <field name="context">{'default_contract_type': 'subcontract'}</field>
+    </record>
+</odoo>

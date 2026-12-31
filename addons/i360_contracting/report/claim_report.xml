@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_claim">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Progress Claim <span t-field="o.name"/></h2>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <div><strong>Contract: </strong><span t-field="o.contract_id.name"/></div>
+                                <div><strong>Project: </strong><span t-field="o.project_id.name"/></div>
+                                <div><strong>Partner: </strong><span t-field="o.partner_id.name"/></div>
+                            </div>
+                            <div class="col-6">
+                                <div><strong>Date: </strong><span t-field="o.date"/></div>
+                                <div t-if="o.period_from"><strong>Period: </strong><span t-field="o.period_from"/> - <span t-field="o.period_to"/></div>
+                                <div t-if="o.certified_by_id"><strong>Certified by: </strong><span t-field="o.certified_by_id.name"/></div>
+                            </div>
+                        </div>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Item</th><th>Description</th><th>Unit</th>
+                                    <th class="text-end">Contract Qty</th><th class="text-end">To Date</th>
+                                    <th class="text-end">Previous</th><th class="text-end">Due Now</th>
+                                    <th class="text-end">Rate</th><th class="text-end">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.line_ids" t-as="line">
+                                    <td><span t-field="line.item_id.code"/></td><td><span t-field="line.name"/></td><td><span t-field="line.uom_id.name"/></td>
+                                    <td class="text-end"><span t-field="line.revised_qty"/></td><td class="text-end"><span t-field="line.qty_to_date"/></td>
+                                    <td class="text-end"><span t-field="line.qty_previous"/></td><td class="text-end"><span t-field="line.qty_due"/></td>
+                                    <td class="text-end"><span t-field="line.rate"/></td><td class="text-end"><span t-field="line.amount"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table class="table table-sm w-50 ms-auto">
+                            <tr><td>Work value</td><td class="text-end"><span t-field="o.amount_work"/></td></tr>
+                            <tr><td>Less: advance recovery</td><td class="text-end"><span t-field="o.amount_advance"/></td></tr>
+                            <tr><td>Less: retention</td><td class="text-end"><span t-field="o.amount_retention"/></td></tr>
+                            <tr><td><strong>Net claim before tax</strong></td><td class="text-end"><strong><span t-field="o.amount_net"/></strong></td></tr>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+    <record id="action_report_claim" model="ir.actions.report">
+        <field name="name">Progress Claim</field>
+        <field name="model">i360.claim</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">i360_contracting.report_claim</field>
+        <field name="print_report_name">'Claim - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="model_i360_claim"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>
